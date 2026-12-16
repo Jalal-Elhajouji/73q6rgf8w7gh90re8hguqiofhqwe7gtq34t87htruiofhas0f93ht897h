@@ -1,16 +1,16 @@
 import { cx } from '../../lib/cx'
 
 const iconButton =
-  'relative grid size-8.5 cursor-pointer place-items-center rounded-md text-fg hover:bg-surface-hover'
+  'relative grid size-8 cursor-pointer place-items-center rounded-md text-nav-icon hover:bg-surface-hover'
 
 // Unread indicator in the top-right corner of an icon button.
 const dot =
-  'after:absolute after:top-2 after:right-2.25 after:size-2.25 after:rounded-full after:border-[1.5px] after:border-surface after:bg-accent'
+  'after:absolute after:top-1.75 after:right-2 after:size-2.25 after:rounded-full after:border-[1.5px] after:border-surface after:bg-accent'
 
 export function TopBar() {
   return (
-    <header className="flex h-17 items-center justify-between gap-4">
-      <label className="flex h-10 w-100 max-w-full items-center gap-2.5 rounded-lg bg-surface-subtle px-3.5 text-fg-strong">
+    <header className="flex h-15 items-center justify-between gap-4">
+      <label className="flex h-9 w-90 max-w-full items-center gap-1.5 rounded-lg bg-surface-subtle px-2.75 text-fg-disabled">
         <svg
           width={16}
           height={16}
@@ -28,11 +28,11 @@ export function TopBar() {
           type="search"
           placeholder="Search"
           aria-label="Search"
-          className="min-w-0 flex-1 px-0.5 text-[15px] text-fg-strong outline-none placeholder:text-fg"
+          className="min-w-0 flex-1 text-[14px] text-fg-strong outline-none placeholder:text-fg"
         />
       </label>
 
-      <div className="flex items-center gap-2.5">
+      <div className="flex items-center gap-2">
         <button type="button" className={iconButton} aria-label="Help">
           <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
             <path
@@ -74,10 +74,10 @@ export function TopBar() {
         </button>
         <button
           type="button"
-          className="ml-1 grid size-5.75 cursor-pointer place-items-center rounded-full bg-accent text-white"
+          className="ml-2 grid size-5 cursor-pointer place-items-center rounded-full bg-accent text-white"
           aria-label="Create"
         >
-          <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
+          <svg aria-hidden="true" width="10" height="10" viewBox="0 0 12 12" fill="currentColor">
             <path d="M6.85 1a.85.85 0 1 0-1.7 0v4.15H1a.85.85 0 0 0 0 1.7h4.15V11a.85.85 0 1 0 1.7 0V6.85H11a.85.85 0 1 0 0-1.7H6.85V1Z" />
           </svg>
         </button>

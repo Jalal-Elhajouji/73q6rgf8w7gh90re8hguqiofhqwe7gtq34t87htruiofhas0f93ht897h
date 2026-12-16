@@ -126,7 +126,7 @@ export function Sidebar({ currentPath }: { currentPath: string }) {
                       className={cx(
                         'flex h-7.5 items-center gap-3 pr-1.5 pl-1 text-sm hover:text-nav-active',
                         active
-                          ? 'font-semibold text-nav-active'
+                          ? 'font-semibold text-nav-active [&>svg]:text-nav-active-icon'
                           : 'text-nav [&>svg]:text-nav-icon hover:[&>svg]:text-nav-active',
                       )}
                       aria-current={active ? 'page' : undefined}

@@ -5,43 +5,45 @@
     -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Ubuntu,
     sans-serif;
 
-  --color-accent: #635bff;
+  --color-accent: #533afd;
 
   /* Text */
-  --color-fg-strong: #1a1b25;
-  --color-fg: #414552;
-  --color-fg-muted: #687385;
-  --color-fg-disabled: #a3acba;
+  --color-fg-strong: #1a2c44;
+  --color-fg: #3c4f69;
+  --color-fg-muted: #667591;
+  --color-fg-disabled: #9ea7b4;
 
   /* Surfaces */
   --color-surface: #ffffff;
-  --color-surface-subtle: #f6f8fa;
+  --color-surface-subtle: #f5f7fa;
   --color-surface-muted: #ebeef1;
   --color-surface-hover: #f2f4f7;
+  --color-surface-strong: #d8dee4;
 
   /* Borders */
-  --color-line: #ebeef1;
-  --color-line-strong: #d5dbe1;
+  --color-line: #ecf1f7;
+  --color-line-strong: #d4dee9;
 
   /* Sidebar navigation */
-  --color-nav: #353a44;
-  --color-nav-icon: #474e5a;
-  --color-nav-heading: #596171;
+  --color-nav: #1a2c44;
+  --color-nav-icon: #50607a;
+  --color-nav-heading: #3c4f69;
   --color-nav-active: #533afd;
+  --color-nav-active-icon: #675dff;
 
   /* Status badges */
   --color-neutral-bg: #f6f8fa;
   --color-neutral-line: #d5dbe1;
   --color-neutral-fg: #545969;
-  --color-success-bg: #d7f7c2;
-  --color-success-line: #a6eb84;
-  --color-success-fg: #006908;
+  --color-success-bg: #eafcdd;
+  --color-success-line: #a8f171;
+  --color-success-fg: #217007;
   --color-info-bg: #cff5f6;
   --color-info-line: #a2e8ec;
   --color-info-fg: #0055bc;
-  --color-danger-bg: #ffe7f2;
-  --color-danger-line: #ffccdf;
-  --color-danger-fg: #b3093c;
+  --color-danger-bg: #fef4f6;
+  --color-danger-line: #fbd4dc;
+  --color-danger-fg: #c0123d;
   --color-danger-solid: #df1b41;
 
   --shadow-control: 0 1px 1px rgba(0, 0, 0, 0.06);
