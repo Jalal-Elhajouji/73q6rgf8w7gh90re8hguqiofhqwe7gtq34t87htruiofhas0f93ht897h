@@ -1,64 +1,63 @@
-:root {
-  --accent: #635bff;
+@import 'tailwindcss';
 
-  --text-strong: #1a1b25;
-  --text: #414552;
-  --text-muted: #687385;
-  --text-disabled: #a3acba;
+@theme {
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Ubuntu,
+    sans-serif;
 
-  --surface: #ffffff;
-  --surface-subtle: #f6f8fa;
-  --surface-muted: #ebeef1;
-  --surface-hover: #f2f4f7;
+  --color-accent: #635bff;
 
-  --border: #ebeef1;
-  --border-strong: #d5dbe1;
-  --shadow-sm: 0 1px 1px rgba(0, 0, 0, 0.06);
+  /* Text */
+  --color-fg-strong: #1a1b25;
+  --color-fg: #414552;
+  --color-fg-muted: #687385;
+  --color-fg-disabled: #a3acba;
 
-  --badge-neutral-bg: #f6f8fa;
-  --badge-neutral-border: #d5dbe1;
-  --badge-neutral-text: #545969;
-  --badge-success-bg: #d7f7c2;
-  --badge-success-border: #a6eb84;
-  --badge-success-text: #006908;
-  --badge-info-bg: #cff5f6;
-  --badge-info-border: #a2e8ec;
-  --badge-info-text: #0055bc;
-  --badge-danger-bg: #ffe7f2;
-  --badge-danger-border: #ffccdf;
-  --badge-danger-text: #b3093c;
+  /* Surfaces */
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f6f8fa;
+  --color-surface-muted: #ebeef1;
+  --color-surface-hover: #f2f4f7;
 
-  font-family:
-    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',
-    Ubuntu, sans-serif;
-  color: var(--text);
-  background: var(--surface);
-  -webkit-font-smoothing: antialiased;
+  /* Borders */
+  --color-line: #ebeef1;
+  --color-line-strong: #d5dbe1;
+
+  /* Sidebar navigation */
+  --color-nav: #353a44;
+  --color-nav-icon: #474e5a;
+  --color-nav-heading: #596171;
+  --color-nav-active: #533afd;
+
+  /* Status badges */
+  --color-neutral-bg: #f6f8fa;
+  --color-neutral-line: #d5dbe1;
+  --color-neutral-fg: #545969;
+  --color-success-bg: #d7f7c2;
+  --color-success-line: #a6eb84;
+  --color-success-fg: #006908;
+  --color-info-bg: #cff5f6;
+  --color-info-line: #a2e8ec;
+  --color-info-fg: #0055bc;
+  --color-danger-bg: #ffe7f2;
+  --color-danger-line: #ffccdf;
+  --color-danger-fg: #b3093c;
+  --color-danger-solid: #df1b41;
+
+  --shadow-control: 0 1px 1px rgba(0, 0, 0, 0.06);
+  --shadow-dialog: 0 15px 35px rgba(48, 49, 61, 0.2), 0 5px 15px rgba(0, 0, 0, 0.12);
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+@layer base {
+  html {
+    /* Keep the browser's default line height; the design was built on it. */
+    line-height: normal;
+    @apply bg-surface text-fg antialiased;
+  }
 
-body {
-  margin: 0;
-  background: var(--surface);
-}
-
-button:focus-visible,
-a:focus-visible,
-input:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
 }

@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { PageHeader } from '../../components/layout/PageHeader'
+import { Button } from '../../components/ui/Button'
 import { Dialog } from '../../components/ui/Dialog'
 import { Icon } from '../../components/ui/Icon'
 import { StatusBadge } from '../../components/ui/StatusBadge'
@@ -7,14 +9,16 @@ import { PayoutsTable } from '../transactions/PayoutsTable'
 import { createPayout, deletePayout, updatePayout, usePayouts } from '../transactions/payoutsDb'
 import type { Payout } from '../transactions/types'
 import { PayoutFormDialog } from './PayoutFormDialog'
-import '../transactions/TransactionsPage.css'
-import './HomePage.css'
+import { cx } from '../../lib/cx'
 
 type Modal =
   | { kind: 'create' }
   | { kind: 'view'; payout: Payout }
   | { kind: 'edit'; payout: Payout }
   | { kind: 'delete'; payout: Payout }
+
+const rowAction =
+  'grid size-7.5 cursor-pointer place-items-center rounded-md text-fg-muted hover:bg-surface-muted'
 
 export function HomePage() {
   const payouts = usePayouts()
@@ -23,29 +27,25 @@ export function HomePage() {
 
   return (
     <>
-      <div className="page-header">
-        <h1 className="page-title">Payouts</h1>
-        <div className="page-header__actions">
-          <button
-            type="button"
-            className="btn btn--primary"
-            onClick={() => setModal({ kind: 'create' })}
-          >
+      <PageHeader
+        title="Payouts"
+        actions={
+          <Button variant="primary" onClick={() => setModal({ kind: 'create' })}>
             <Icon name="plus" size={14} />
             New payout
-          </button>
-        </div>
-      </div>
+          </Button>
+        }
+      />
 
-      <div className="home-table">
+      <div className="mt-7">
         <PayoutsTable
           payouts={payouts}
           onSelect={(payout) => setModal({ kind: 'view', payout })}
           renderActions={(payout) => (
-            <div className="row-actions" onClick={(event) => event.stopPropagation()}>
+            <div className="inline-flex gap-1" onClick={(event) => event.stopPropagation()}>
               <button
                 type="button"
-                className="row-actions__btn"
+                className={cx(rowAction, 'hover:text-fg-strong')}
                 aria-label="Edit payout"
                 onClick={() => setModal({ kind: 'edit', payout })}
               >
@@ -53,7 +53,7 @@ export function HomePage() {
               </button>
               <button
                 type="button"
-                className="row-actions__btn row-actions__btn--danger"
+                className={cx(rowAction, 'hover:text-danger-fg')}
                 aria-label="Delete payout"
                 onClick={() => setModal({ kind: 'delete', payout })}
               >
@@ -91,24 +91,22 @@ export function HomePage() {
           onClose={close}
           footer={
             <>
-              <button
-                type="button"
-                className="btn btn--danger"
+              <Button
+                variant="danger"
                 onClick={() => setModal({ kind: 'delete', payout: modal.payout })}
               >
                 Delete
-              </button>
-              <button
-                type="button"
-                className="btn btn--primary"
+              </Button>
+              <Button
+                variant="primary"
                 onClick={() => setModal({ kind: 'edit', payout: modal.payout })}
               >
                 Edit
-              </button>
+              </Button>
             </>
           }
         >
-          <dl className="details">
+          <dl className="grid grid-cols-[120px_1fr] gap-x-4 gap-y-3 text-[14px] *:[dd]:text-fg-strong *:[dt]:text-fg-muted">
             <dt>Amount</dt>
             <dd>
               {formatAmount(modal.payout.amount)} {modal.payout.currency}
@@ -122,7 +120,7 @@ export function HomePage() {
             <dt>Destination</dt>
             <dd>Bank account •••• {modal.payout.destination.bankLast4}</dd>
             <dt>ID</dt>
-            <dd className="details__id">{modal.payout.id}</dd>
+            <dd className="font-mono text-[13px]">{modal.payout.id}</dd>
           </dl>
         </Dialog>
       )}
@@ -133,23 +131,20 @@ export function HomePage() {
           onClose={close}
           footer={
             <>
-              <button type="button" className="btn" onClick={close}>
-                Cancel
-              </button>
-              <button
-                type="button"
-                className="btn btn--danger-solid"
+              <Button onClick={close}>Cancel</Button>
+              <Button
+                variant="dangerSolid"
                 onClick={() => {
                   deletePayout(modal.payout.id)
                   close()
                 }}
               >
                 Delete payout
-              </button>
+              </Button>
             </>
           }
         >
-          <p className="confirm-text">
+          <p className="text-[14px] leading-normal text-fg-strong">
             Delete the {formatAmount(modal.payout.amount)} {modal.payout.currency} payout
             arriving {formatDate(modal.payout.arrivalDate)}? This can't be undone.
           </p>

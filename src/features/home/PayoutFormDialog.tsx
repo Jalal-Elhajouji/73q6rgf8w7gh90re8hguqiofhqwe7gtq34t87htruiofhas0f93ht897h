@@ -1,9 +1,18 @@
 import { useState, type FormEvent } from 'react'
+import { Button } from '../../components/ui/Button'
 import { Dialog } from '../../components/ui/Dialog'
+import { cx } from '../../lib/cx'
 import { payoutStatusLabels } from '../transactions/statusLabels'
 import type { Payout, PayoutInput, PayoutStatus } from '../transactions/types'
 
 const currencies = ['AUD', 'USD', 'EUR', 'GBP', 'NZD']
+
+const field = 'flex min-w-0 flex-col gap-1.5'
+const fieldLabel = 'text-[13px] font-semibold text-fg-strong'
+const fieldInput = cx(
+  'h-8.5 rounded-md border border-line-strong bg-surface px-2.5 text-[14px] text-fg-strong shadow-control',
+  'focus:border-accent focus:outline-2 focus:outline-offset-0 focus:outline-accent/25',
+)
 
 type PayoutFormDialogProps = {
   /** Payout to edit; omit to create a new one. */
@@ -51,21 +60,19 @@ export function PayoutFormDialog({ payout, onSubmit, onClose }: PayoutFormDialog
       onClose={onClose}
       footer={
         <>
-          <button type="button" className="btn" onClick={onClose}>
-            Cancel
-          </button>
-          <button type="submit" form="payout-form" className="btn btn--primary">
+          <Button onClick={onClose}>Cancel</Button>
+          <Button type="submit" form="payout-form" variant="primary">
             {payout ? 'Save changes' : 'Create payout'}
-          </button>
+          </Button>
         </>
       }
     >
-      <form id="payout-form" className="form" onSubmit={handleSubmit} noValidate>
-        <div className="form__row">
-          <label className="field">
-            <span className="field__label">Amount</span>
+      <form id="payout-form" className="flex flex-col gap-4" onSubmit={handleSubmit} noValidate>
+        <div className="flex gap-3">
+          <label className={cx(field, 'flex-1')}>
+            <span className={fieldLabel}>Amount</span>
             <input
-              className="field__input"
+              className={fieldInput}
               inputMode="decimal"
               placeholder="0.00"
               value={amount}
@@ -73,10 +80,10 @@ export function PayoutFormDialog({ payout, onSubmit, onClose }: PayoutFormDialog
               autoFocus
             />
           </label>
-          <label className="field field--narrow">
-            <span className="field__label">Currency</span>
+          <label className={cx(field, 'w-27.5 flex-none')}>
+            <span className={fieldLabel}>Currency</span>
             <select
-              className="field__input"
+              className={fieldInput}
               value={currency}
               onChange={(event) => setCurrency(event.target.value)}
             >
@@ -87,10 +94,10 @@ export function PayoutFormDialog({ payout, onSubmit, onClose }: PayoutFormDialog
           </label>
         </div>
 
-        <label className="field">
-          <span className="field__label">Status</span>
+        <label className={cx(field, 'flex-1')}>
+          <span className={fieldLabel}>Status</span>
           <select
-            className="field__input"
+            className={fieldInput}
             value={status}
             onChange={(event) => setStatus(event.target.value as PayoutStatus)}
           >
@@ -102,21 +109,21 @@ export function PayoutFormDialog({ payout, onSubmit, onClose }: PayoutFormDialog
           </select>
         </label>
 
-        <div className="form__row">
-          <label className="field">
-            <span className="field__label">Arrive by</span>
+        <div className="flex gap-3">
+          <label className={cx(field, 'flex-1')}>
+            <span className={fieldLabel}>Arrive by</span>
             <input
-              className="field__input"
+              className={fieldInput}
               type="date"
               required
               value={arrivalDate}
               onChange={(event) => setArrivalDate(event.target.value)}
             />
           </label>
-          <label className="field">
-            <span className="field__label">Bank account (last 4)</span>
+          <label className={cx(field, 'flex-1')}>
+            <span className={fieldLabel}>Bank account (last 4)</span>
             <input
-              className="field__input"
+              className={fieldInput}
               inputMode="numeric"
               maxLength={4}
               placeholder="1234"
@@ -127,7 +134,7 @@ export function PayoutFormDialog({ payout, onSubmit, onClose }: PayoutFormDialog
         </div>
 
         {error && (
-          <p className="form__error" role="alert">
+          <p className="text-[13px] text-danger-fg" role="alert">
             {error}
           </p>
         )}
