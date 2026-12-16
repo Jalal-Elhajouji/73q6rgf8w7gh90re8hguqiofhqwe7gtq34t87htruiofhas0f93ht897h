@@ -10,19 +10,17 @@ const dot =
 export function TopBar() {
   return (
     <header className="flex h-15 items-center justify-between gap-4">
-      <label className="flex h-9 w-90 max-w-full items-center gap-1.5 rounded-lg bg-surface-subtle px-2.75 text-fg-disabled">
+      <label className="flex h-9 w-90 max-w-full items-center gap-2 rounded-lg bg-surface-subtle px-3.25 text-fg-disabled">
         <svg
-          width={16}
-          height={16}
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={1.8}
-          strokeLinecap="round"
-          strokeLinejoin="round"
+          width={12}
+          height={12}
+          viewBox="0 0 12 12"
+          fill="currentColor"
+          fillRule="evenodd"
+          clipRule="evenodd"
           aria-hidden="true"
         >
-          <path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5" />
+          <path d="M7.883 9.085a5 5 0 1 1 1.202-1.202l2.666 2.666a.847.847 0 0 1 0 1.202.847.847 0 0 1-1.202 0L7.883 9.085ZM8.3 5a3.3 3.3 0 1 1-6.6 0 3.3 3.3 0 0 1 6.6 0Z" />
         </svg>
         <input
           type="search"
@@ -49,13 +47,12 @@ export function TopBar() {
           </svg>
         </button>
         <button type="button" className={cx(iconButton, dot)} aria-label="Notifications">
-          <svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16" fill="currentColor">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
             <path
               fillRule="evenodd"
               clipRule="evenodd"
-              d="M4.0051 13H1.79025C0.758771 13 0.000917067 12.153 8.31685e-07 11.2109C-0.000238151 10.9652 0.0510196 10.713 0.16235 10.4677L0.639293 9.41667C1.21442 8.1493 1.55644 6.78835 1.64889 5.39928L1.6762 4.98893C1.86305 2.18151 4.19099 0 7 0C9.80901 0 12.1369 2.18151 12.3238 4.98893L12.3511 5.39928C12.4436 6.78835 12.7856 8.1493 13.3607 9.41667L13.8376 10.4677C13.949 10.713 14.0002 10.9652 14 11.2109C13.9991 12.153 13.2412 13 12.2097 13H10C8.17633 13 5.65922 13 4.0051 13C5.50263 13 2.35098 13 4.0051 13ZM1.52565 11.0884L2.00259 10.0374C2.65229 8.60567 3.03866 7.06825 3.1431 5.49905L3.17041 5.0887C3.30482 3.06923 4.97938 1.5 7 1.5C9.02062 1.5 10.6952 3.06923 10.8296 5.0887L10.8569 5.49905C10.9613 7.06825 11.3477 8.60567 11.9974 10.0374L12.4744 11.0884C12.5618 11.2811 12.4211 11.5 12.2097 11.5H1.79025C1.57886 11.5 1.43817 11.2811 1.52565 11.0884ZM5.50263 13C6 13 6.17294 13 7 13C7.82706 13 7.5 13 8.5 13H5.50263Z"
+              d="M5.005 13H2.79a1.792 1.792 0 0 1-1.628-2.532l.477-1.051a11.583 11.583 0 0 0 1.01-4.018l.027-.41A5.34 5.34 0 0 1 8 0a5.34 5.34 0 0 1 5.324 4.989l.027.41a11.6 11.6 0 0 0 1.01 4.018l.477 1.05A1.787 1.787 0 0 1 13.21 13h-2.215c0 1.657-1.34 3-2.995 3a2.997 2.997 0 0 1-2.995-3Zm-2.48-1.912.478-1.05a13.086 13.086 0 0 0 1.14-4.539l.027-.41A3.84 3.84 0 0 1 8 1.5a3.84 3.84 0 0 1 3.83 3.589l.027.41c.104 1.57.49 3.107 1.14 4.538l.477 1.051a.291.291 0 0 1-.264.412H2.79a.291.291 0 0 1-.264-.412ZM6.504 13a1.499 1.499 0 1 0 2.995 0H6.503Z"
             />
-            <circle cx="7" cy="14" r="2" />
           </svg>
         </button>
         <button type="button" className={iconButton} aria-label="Settings">
@@ -77,7 +74,7 @@ export function TopBar() {
           className="ml-2 grid size-5 cursor-pointer place-items-center rounded-full bg-accent text-white"
           aria-label="Create"
         >
-          <svg aria-hidden="true" width="10" height="10" viewBox="0 0 12 12" fill="currentColor">
+          <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
             <path d="M6.85 1a.85.85 0 1 0-1.7 0v4.15H1a.85.85 0 0 0 0 1.7h4.15V11a.85.85 0 1 0 1.7 0V6.85H11a.85.85 0 1 0 0-1.7H6.85V1Z" />
           </svg>
         </button>

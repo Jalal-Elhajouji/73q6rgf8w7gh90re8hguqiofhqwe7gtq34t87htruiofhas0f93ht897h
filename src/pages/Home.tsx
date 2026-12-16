@@ -10,7 +10,7 @@ import type { Payout, PayoutStatus } from '../features/transactions/types'
 import { cx } from '../lib/cx'
 import { formatAmount, formatDate } from '../lib/format'
 
-const currencies = ['AUD', 'USD', 'EUR', 'GBP', 'NZD']
+const currencies = ['AUD', 'USD', 'EUR', 'GBP', 'CAD']
 
 // Stroked 24×24 glyphs; spread `svgProps` onto each <svg>.
 const icons = {
